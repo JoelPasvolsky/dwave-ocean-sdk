@@ -41,15 +41,15 @@ without impacting flow control.
     complexity. It is advisable to start circuit development against the ideal
     simulator and then introduce error modeling.
 
-The simulator in the |cloud|_ service supports two modes of simulations. The
-following table compares these two simulation modes.
+The simulator in the |cloud|_ service supports simulations of ideal and noisy
+operations. The following table compares these two simulations.
 
 .. list-table::
     :header-rows: 1
 
     *   -   Characteristic
-        -   Statevector Simulation
-        -   Dual-Rail Erasure Simulation
+        -   Ideal
+        -   Noisy
     *   -   Noise model.
         -   Solver parameter :ref:`parameter_drsim_noise_model` set to
             ``False``.
@@ -66,15 +66,7 @@ following table compares these two simulation modes.
         -   Scales as :math:`O(s*g*2^n)` where :math:`n` is the number of qubits,
             :math:`s` the number of shots, and :math:`g` the number of gates.
 
-        -   Slower but same scaling.
-    *   -   Supported gates.
-        -   All gates available in Qiskit (no transpilation required).
-        -   Subset of gates (transpilation required).
-    *   -   Support for errors.
-        -   No support. (Returns :math:`0` for ``mced``, signifying no leak.)
-        -   Supports the ``mced`` instruction to detect if the qubit has been
-            erased, and the ``leak`` and ``seep`` instructions to simulate
-            leakage and seepage errors.
+        -   Slower due to added gates used to simulate noise.
 
 
 .. _qcdl_submitting_programs:
