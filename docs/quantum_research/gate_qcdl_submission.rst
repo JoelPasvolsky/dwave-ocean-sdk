@@ -24,8 +24,8 @@ with varying approximations. It instantiates a "state" representing both
 classical and quantum components of the hardware and then executes your QCDL
 instructions one at a time to update that state.
 
-As a Monte Carlo simulator, it
-is significantly *slower* than a "sampling" simulator and scales linearly with the
+As a shot-by-shot Monte Carlo simulator, it
+is significantly *slower* than an exact statevector simulator and scales linearly with the
 number of shots (however, its operation is
 `embarrassingly parallel <https://en.m.wikipedia.org/wiki/Embarrassingly_parallel>`_).
 For example, it does not multiply the circuit's operations into a single matrix
