@@ -22,10 +22,19 @@ the |cloud|_ service provides a Monte Carlo simulator of QCDL programs.
 This simulator closely models the classical and quantum operation of the QPU
 with varying approximations. It instantiates a "state" representing both
 classical and quantum components of the hardware and then executes your QCDL
-instructions one at a time to update that state. As a Monte Carlo simulator, it
-is significantly slower than a "sampling" simulator and scales linearly with the
-number of shots; however, its operation is
-`embarrassingly parallel <https://en.m.wikipedia.org/wiki/Embarrassingly_parallel>`_.
+instructions one at a time to update that state.
+
+As a Monte Carlo simulator, it
+is significantly *slower* than a "sampling" simulator and scales linearly with the
+number of shots (however, its operation is
+`embarrassingly parallel <https://en.m.wikipedia.org/wiki/Embarrassingly_parallel>`_).
+For example, it does not multiply the circuit's operations into a single matrix
+that can then extract probabilities for each outcome. Computations are executed
+operation by operation with Monte Carlo to support realtime control flow and
+enable a computation to progress along multiple paths based on mid-circuit
+measurements. |dwave_short| is working to improve performance by various means,
+such as collapsing multiple operations to a single matrix where it can be done
+without impacting flow control.
 
 .. tip::
     Accuracy bears a simulation cost and error handling increases circuit
