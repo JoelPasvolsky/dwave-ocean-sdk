@@ -24,24 +24,24 @@ with varying approximations. It instantiates a "state" representing both
 classical and quantum components of the hardware and then executes your QCDL
 instructions one at a time to update that state.
 
-As a shot-by-shot Monte Carlo simulator, it
-is significantly *slower* than an exact statevector simulator and scales linearly with the
-number of shots (however, its operation is
+As a shot-by-shot Monte Carlo simulator, it is significantly *slower* than an
+exact statevector simulator and scales linearly with the number of shots
+(however, its operation is
 `embarrassingly parallel <https://en.m.wikipedia.org/wiki/Embarrassingly_parallel>`_).
 For example, it does not multiply the circuit's operations into a single matrix
 that can then extract probabilities for each outcome. Computations are executed
 operation by operation with Monte Carlo to support realtime control flow,
-enable a computation to progress along multiple trajectories based on mid-circuit
-measurements, and to simulate noise events. |dwave_short| is working to improve performance by various means,
-such as collapsing multiple operations to a single matrix where it can be done
-without impacting flow control.
+enable a computation to progress along multiple trajectories based on
+mid-circuit measurements, and to simulate noise events. |dwave_short| is working
+to improve performance by various means.
 
 .. tip::
     Accuracy bears a simulation cost and error handling increases circuit
     complexity. It is advisable to start circuit development against the ideal
     simulator and then introduce error modeling.
 
-The simulator in the |cloud|_ service supports ideal and noisy simulations. The following table compares these two simulations.
+The simulator in the |cloud|_ service supports ideal and noisy simulations. The
+following table compares these two simulations.
 
 .. list-table::
     :header-rows: 1
