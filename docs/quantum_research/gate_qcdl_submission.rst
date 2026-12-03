@@ -41,8 +41,7 @@ without impacting flow control.
     complexity. It is advisable to start circuit development against the ideal
     simulator and then introduce error modeling.
 
-The simulator in the |cloud|_ service supports simulations of ideal and noisy
-operations. The following table compares these two simulations.
+The simulator in the |cloud|_ service supports ideal and noisy simulations. The following table compares these two simulations.
 
 .. list-table::
     :header-rows: 1
