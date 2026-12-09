@@ -440,3 +440,11 @@ img.admin-icon {
 div.math {
     justify-content: center;
 }
+
+/* Fix Read the Docs Link previews hidden by PyData/Bootstrap .tooltip opacity: 0 */
+readthedocs-tooltip,
+readthedocs-tooltip .tooltip,
+.readthedocs-tooltip {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
