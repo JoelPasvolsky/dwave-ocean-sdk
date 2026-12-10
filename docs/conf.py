@@ -308,13 +308,7 @@ def substitute_versions(app, docname, source):
     from minorminer import __version__ as minorminer_version
     source[0] = source[0].replace("|minorminer_version|", minorminer_version)
 
-# Add missing <meta name="generator" content="Sphinx ..."> tag for RTD link previews
-import sphinx
-def add_sphinx_generator(app, pagename, templatename, context, doctree):
-    context["metatags"] = context.get("metatags", "") + f'<meta name="generator" content="Sphinx {sphinx.__version__}" />\n'
-
 def setup(app):
-   app.connect("html-page-context", add_sphinx_generator)
    app.connect("source-read", substitute_versions)
    app.add_css_file('theme_overrides.css')
    app.add_css_file('cookie_notice.css')
