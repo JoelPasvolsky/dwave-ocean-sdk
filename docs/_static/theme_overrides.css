@@ -442,9 +442,6 @@ div.math {
 }
 
 /* Fix Read the Docs Link previews hidden by PyData/Bootstrap .tooltip opacity: 0 */
-readthedocs-tooltip,
-readthedocs-tooltip .tooltip,
-.readthedocs-tooltip {
+div.tooltip[data-linkpreview-href] {
     opacity: 1 !important;
-    visibility: visible !important;
 }
