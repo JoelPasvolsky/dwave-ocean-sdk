@@ -61,7 +61,7 @@ autosummary_generate = True
 numfig = True
 
 # SEO and canonical tags:
-html_baseurl = 'https://docs.dwavequantum.com/en/latest/'
+html_baseurl = 'https://sdk-docs.readthedocs.io/en/latest/'
 sitemap_url_scheme = "{link}"
 
 source_suffix = {'.rst': 'restructuredtext', '.md': 'restructuredtext'}
@@ -309,8 +309,9 @@ def substitute_versions(app, docname, source):
     source[0] = source[0].replace("|minorminer_version|", minorminer_version)
 
 # Add missing <meta name="generator" content="Sphinx ..."> tag for RTD link previews
+import sphinx
 def add_sphinx_generator(app, pagename, templatename, context, doctree):
-    context["metatags"] = context.get("metatags", "") + '<meta name="generator" content="Sphinx" />\n'
+    context["metatags"] = context.get("metatags", "") + f'<meta name="generator" content="Sphinx {sphinx.__version__}" />\n'
 
 def setup(app):
    app.connect("html-page-context", add_sphinx_generator)
